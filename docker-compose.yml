@@ -1,0 +1,16 @@
+# Starts MySQL 8 and auto-loads everything in ./sql on first start.
+#   docker compose up -d
+#   docker exec -i library-mysql mysql -uroot -pexample library_db < queries/analytics.sql
+services:
+  db:
+    image: mysql:8.0
+    container_name: library-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: example   # demo only - change for anything real
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d:ro
+      - db_data:/var/lib/mysql
+volumes:
+  db_data:
